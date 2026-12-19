@@ -24,7 +24,7 @@ importers:
         version: 3.1164.0
       '@better-auth/drizzle-adapter':
         specifier: ^1.7.31
-        version: 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.1.0)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)))
+        version: 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.1.0)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.3)(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)))
       '@hookform/resolvers':
         specifier: ^5.2.2
         version: 5.2.2(react-hook-form@7.64.0(react@19.2.1))
@@ -126,7 +126,7 @@ importers:
         version: 1.21.0
       better-auth:
         specifier: ^1.7.31
-        version: 1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)))(mysql2@3.24.6(@types/node@24.7.0))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(vitest@4.1.12(@types/node@24.7.0)(vite@7.3.8(@types/node@24.7.0)(jiti@2.6.1)(lightningcss@1.30.1)(tsx@4.20.6)))
+        version: 1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.3)(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)))(mysql2@3.24.6(@types/node@24.7.0))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(vitest@4.1.12(@types/node@24.7.0)(vite@7.3.8(@types/node@24.7.0)(jiti@2.6.1)(lightningcss@1.30.1)(tsx@4.20.6)))
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -147,7 +147,7 @@ importers:
         version: 17.2.3
       drizzle-orm:
         specifier: ^0.45.4
-        version: 0.45.4(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0))
+        version: 0.45.4(@electric-sql/pglite@0.6.3)(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0))
       embla-carousel-react:
         specifier: ^8.6.0
         version: 8.6.0(react@19.2.1)
@@ -224,6 +224,9 @@ importers:
       '@builder.io/vite-plugin-jsx-loc':
         specifier: ^0.1.1
         version: 0.1.1(vite@7.3.8(@types/node@24.7.0)(jiti@2.6.1)(lightningcss@1.30.1)(tsx@4.20.6))
+      '@electric-sql/pglite':
+        specifier: ^0.6.3
+        version: 0.6.3
       '@tailwindcss/typography':
         specifier: ^0.5.15
         version: 0.5.19(tailwindcss@4.1.14)
@@ -554,6 +557,9 @@ packages:
 
   '@drizzle-team/brocli@0.10.2':
     resolution: {integrity: sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w==}
+
+  '@electric-sql/pglite@0.6.3':
+    resolution: {integrity: sha512-iTCYXXUbH81ZxLZ2A79/pOSpVfPlP2lzxmWSCKTfvI6C6MoXuouHPl/PJwSPbvdq9YzJX+Vqp0SmsmykrUAYOQ==}
 
   '@esbuild-kit/core-utils@3.3.2':
     resolution: {integrity: sha512-sPRAnw9CdSsRmEtnsl2WXWdyquogVpB3yZ3dgwJfe8zrOzTsV7cJvmwrKVa+0ma5BoiGJ+BoqkMvawbayKUsqQ==}
@@ -5109,12 +5115,12 @@ snapshots:
       nanostores: 1.5.5
       zod: 4.6.7
 
-  '@better-auth/drizzle-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.1.0)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)))':
+  '@better-auth/drizzle-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.1.0)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.3)(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)))':
     dependencies:
       '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.1.0)(kysely@0.29.10)(nanostores@1.5.5)
       '@better-auth/utils': 0.5.3
     optionalDependencies:
-      drizzle-orm: 0.45.4(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0))
+      drizzle-orm: 0.45.4(@electric-sql/pglite@0.6.3)(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0))
 
   '@better-auth/kysely-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.1.0)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(kysely@0.29.10)':
     dependencies:
@@ -5168,6 +5174,8 @@ snapshots:
   '@date-fns/tz@1.4.1': {}
 
   '@drizzle-team/brocli@0.10.2': {}
+
+  '@electric-sql/pglite@0.6.3': {}
 
   '@esbuild-kit/core-utils@3.3.2':
     dependencies:
@@ -6796,10 +6804,10 @@ snapshots:
 
   baseline-browser-mapping@2.8.12: {}
 
-  better-auth@1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)))(mysql2@3.24.6(@types/node@24.7.0))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(vitest@4.1.12(@types/node@24.7.0)(vite@7.3.8(@types/node@24.7.0)(jiti@2.6.1)(lightningcss@1.30.1)(tsx@4.20.6))):
+  better-auth@1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.3)(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)))(mysql2@3.24.6(@types/node@24.7.0))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(vitest@4.1.12(@types/node@24.7.0)(vite@7.3.8(@types/node@24.7.0)(jiti@2.6.1)(lightningcss@1.30.1)(tsx@4.20.6))):
     dependencies:
       '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.10)(nanostores@1.5.5)
-      '@better-auth/drizzle-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.1.0)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)))
+      '@better-auth/drizzle-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.1.0)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.3)(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)))
       '@better-auth/kysely-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.1.0)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(kysely@0.29.10)
       '@better-auth/memory-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.1.0)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)
       '@better-auth/mongo-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.1.0)(kysely@0.29.10)(nanostores@1.5.5))(@better-auth/utils@0.5.3)
@@ -6817,7 +6825,7 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       drizzle-kit: 0.31.11
-      drizzle-orm: 0.45.4(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0))
+      drizzle-orm: 0.45.4(@electric-sql/pglite@0.6.3)(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0))
       mysql2: 3.24.6(@types/node@24.7.0)
       react: 19.2.1
       react-dom: 19.2.1(react@19.2.1)
@@ -7321,8 +7329,9 @@ snapshots:
       esbuild: 0.25.10
       tsx: 4.23.15
 
-  drizzle-orm@0.45.4(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)):
+  drizzle-orm@0.45.4(@electric-sql/pglite@0.6.3)(@neondatabase/serverless@1.2.2)(kysely@0.29.10)(mysql2@3.24.6(@types/node@24.7.0)):
     optionalDependencies:
+      '@electric-sql/pglite': 0.6.3
       '@neondatabase/serverless': 1.2.2
       kysely: 0.29.10
       mysql2: 3.24.6(@types/node@24.7.0)

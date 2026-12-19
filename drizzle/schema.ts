@@ -37,6 +37,7 @@ export const students = pgTable("students", {
   appointmentDate: varchar("appointmentDate", { length: 10 }).notNull(),
   phone: varchar("phone", { length: 32 }).notNull(),
   appointmentTime: varchar("appointmentTime", { length: 5 }).notNull(),
+  completed: boolean("completed").notNull().default(false),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().notNull(),
 });

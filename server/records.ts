@@ -24,6 +24,23 @@ export async function updateStudentRecord(id: number, values: Omit<NewStudent, "
   return updated ?? null;
 }
 
+export async function setStudentCompletion(id: number, completed: boolean) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const [updated] = await db.update(students)
+    .set({ completed, updatedAt: new Date() })
+    .where(eq(students.id, id))
+    .returning({ id: students.id, completed: students.completed });
+  return updated ?? null;
+}
+
+export async function deleteStudentRecord(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const [deleted] = await db.delete(students).where(eq(students.id, id)).returning({ id: students.id });
+  return { success: Boolean(deleted) };
+}
+
 export async function listStudentAlarms() {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");

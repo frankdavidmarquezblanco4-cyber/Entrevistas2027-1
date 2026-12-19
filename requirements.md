@@ -7,8 +7,10 @@ La plataforma permite registrar turnos estudiantiles y administrarlos en un áre
 - Mostrar bienvenida y acceso directo al formulario de estudiante o al ingreso administrativo.
 - Solicitar, en este orden, nombre completo, salón, fecha asignada, número de teléfono y hora asignada.
 - Todos los campos son obligatorios. No guardar registros parciales; marcar claramente los datos ausentes o inválidos.
-- Validar fecha real en formato de fecha y hora válida.
-- Aceptar teléfono en formato internacional sencillo con 7–15 dígitos (se permite `+`, espacios, paréntesis y guiones). Esta verificación valida formato/longitud, no confirma que una línea exista, esté activa o pertenezca al estudiante.
+- Exigir al menos nombre y apellido; aceptar letras Unicode, tildes y separadores habituales de nombres, y rechazar dígitos o símbolos sueltos. Validar también que el salón contenga letras o números y no solo símbolos.
+- Validar una fecha real del calendario y una hora válida en formato de 24 horas (`00:00`–`23:59`).
+- Aceptar teléfono en formato internacional sencillo con 7–15 dígitos (se permite `+`, espacios, paréntesis, puntos y guiones). Esta verificación valida formato/longitud, no confirma que una línea exista, esté activa o pertenezca al estudiante.
+- Mostrar en cada campo del formulario una guía o ejemplo concreto y accesible, incluyendo nombre, salón, fecha, teléfono y hora.
 - Al enviar, guardar la entrada en almacenamiento persistente y confirmar el resultado.
 
 ## Administración y privacidad

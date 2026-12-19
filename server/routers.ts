@@ -1,28 +1,20 @@
 import { z } from "zod";
 import { systemRouter } from "./_core/systemRouter";
 import { adminProcedure, publicProcedure, router } from "./_core/trpc";
+import { isValidClassroom, isValidDate, isValidFullName, isValidPhone, isValidTime } from "../shared/studentValidation";
 import { getAdminSetupStatus, initializeAdminAccounts } from "./adminAuth";
 import { createStudent, deleteStudentAlarm, listStudentAlarms, listStudents, saveStudentAlarm, updateStudentRecord } from "./records";
 
-function isRealDate(value: string) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const [year, month, day] = value.split("-").map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
-}
-
 const phoneSchema = z.string().trim().min(7).max(32).refine(value => {
-  if (!/^\+?[0-9\s().-]+$/.test(value)) return false;
-  const digits = value.replace(/\D/g, "");
-  return digits.length >= 7 && digits.length <= 15;
-}, "Usa entre 7 y 15 dígitos; se permite +, espacios, paréntesis y guiones.");
+  return isValidPhone(value);
+}, "Usa entre 7 y 15 dígitos; se permite +, espacios, paréntesis, puntos y guiones.");
 
 export const studentSchema = z.object({
-  fullName: z.string().trim().min(2, "Escribe el nombre completo.").max(200),
-  classroom: z.string().trim().min(1, "Escribe el salón.").max(100),
-  appointmentDate: z.string().refine(isRealDate, "Escribe una fecha real y válida."),
+  fullName: z.string().trim().min(2, "Escribe nombre y apellido.").max(200).refine(isValidFullName, "Escribe al menos nombre y apellido; usa letras y separadores válidos."),
+  classroom: z.string().trim().min(1, "Escribe el salón.").max(100).refine(isValidClassroom, "Escribe un salón válido, por ejemplo 3.º B."),
+  appointmentDate: z.string().refine(isValidDate, "Escribe una fecha real y válida."),
   phone: phoneSchema,
-  appointmentTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Selecciona una hora válida."),
+  appointmentTime: z.string().refine(isValidTime, "Selecciona una hora válida entre 00:00 y 23:59."),
 });
 
 const alarmSchema = z.object({

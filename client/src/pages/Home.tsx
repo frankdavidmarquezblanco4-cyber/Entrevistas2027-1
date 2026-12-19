@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ArrowLeft, Bell, CalendarDays, CheckCircle2, Download, GraduationCap, LockKeyhole, Pencil, ShieldCheck, UserRound, Users } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
+import { isValidClassroom, isValidDate, isValidFullName, isValidPhone, isValidTime } from "@shared/studentValidation";
 
 type Page = "home" | "student" | "admin";
 type StudentForm = { fullName: string; classroom: string; appointmentDate: string; phone: string; appointmentTime: string };
@@ -10,12 +11,6 @@ const emptyForm: StudentForm = { fullName: "", classroom: "", appointmentDate: "
 const sounds: { key: SoundKey; label: string }[] = [
   { key: "chime", label: "Carillón" }, { key: "bell", label: "Campana" }, { key: "double", label: "Doble tono" }, { key: "soft", label: "Tono suave" },
 ];
-
-function phoneIsValid(value: string) {
-  if (!/^\+?[0-9\s().-]+$/.test(value.trim())) return false;
-  const digits = value.replace(/\D/g, "");
-  return digits.length >= 7 && digits.length <= 15;
-}
 
 function localDateTimeValue(value: Date) {
   const offset = value.getTimezoneOffset() * 60_000;
@@ -110,15 +105,11 @@ export default function Home() {
   const submitStudent = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const errors: typeof studentErrors = {};
-    if (!studentForm.fullName.trim()) errors.fullName = "Escribe tu nombre completo.";
-    if (!studentForm.classroom.trim()) errors.classroom = "Escribe el salón que te tocó.";
-    if (!studentForm.appointmentDate || Number.isNaN(Date.parse(`${studentForm.appointmentDate}T00:00:00`))) errors.appointmentDate = "Selecciona una fecha válida.";
-    else {
-      const d = new Date(`${studentForm.appointmentDate}T00:00:00`);
-      if (d.toISOString().slice(0, 10) !== studentForm.appointmentDate) errors.appointmentDate = "Esa fecha no existe.";
-    }
-    if (!phoneIsValid(studentForm.phone)) errors.phone = "Ingresa entre 7 y 15 dígitos. Puedes usar +, espacios, paréntesis o guiones.";
-    if (!studentForm.appointmentTime) errors.appointmentTime = "Selecciona la hora que te tocó.";
+    if (!isValidFullName(studentForm.fullName)) errors.fullName = "Escribe al menos nombre y apellido, usando letras y separadores válidos.";
+    if (!isValidClassroom(studentForm.classroom)) errors.classroom = "Escribe un salón válido, por ejemplo 3.º B.";
+    if (!isValidDate(studentForm.appointmentDate)) errors.appointmentDate = "Selecciona una fecha real y válida.";
+    if (!isValidPhone(studentForm.phone)) errors.phone = "Ingresa entre 7 y 15 dígitos; puedes usar +, espacios, paréntesis, puntos o guiones.";
+    if (!isValidTime(studentForm.appointmentTime)) errors.appointmentTime = "Selecciona una hora válida entre 00:00 y 23:59.";
     setStudentErrors(errors);
     if (Object.keys(errors).length) return;
     try {
@@ -166,7 +157,7 @@ export default function Home() {
   const saveStudentEdit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (editingStudent === null) return;
-    if (!editForm.fullName.trim() || !editForm.classroom.trim() || !editForm.appointmentDate || !phoneIsValid(editForm.phone) || !editForm.appointmentTime) { toast.error("Completa y valida todos los campos antes de guardar."); return; }
+    if (!isValidFullName(editForm.fullName) || !isValidClassroom(editForm.classroom) || !isValidDate(editForm.appointmentDate) || !isValidPhone(editForm.phone) || !isValidTime(editForm.appointmentTime)) { toast.error("Revisa nombre completo, salón, fecha, teléfono y hora antes de guardar."); return; }
     try {
       await updateStudent.mutateAsync({ id: editingStudent, values: editForm });
       setEditingStudent(null); await utils.admin.listStudents.invalidate(); toast.success("Registro actualizado.");
@@ -214,12 +205,13 @@ export default function Home() {
     } catch (error) { toast.error(error instanceof Error ? error.message : "Error al exportar."); }
   };
 
-  const field = (label: string, name: keyof StudentForm, type: string, help?: string) => (
+  type FieldHints = { help?: string; placeholder?: string; maxLength?: number; inputMode?: "tel"; autoComplete?: string };
+  const field = (label: string, name: keyof StudentForm, type: string, hints: FieldHints = {}) => (
     <label className="field" key={name}>
       <span>{label}<b aria-hidden="true"> *</b></span>
-      <input type={type} required value={studentForm[name]} onChange={event => setStudentForm({ ...studentForm, [name]: event.target.value })} aria-invalid={Boolean(studentErrors[name])} />
-      {help && <small>{help}</small>}
-      {studentErrors[name] && <small className="field-error">{studentErrors[name]}</small>}
+      <input type={type} required value={studentForm[name]} placeholder={hints.placeholder} maxLength={hints.maxLength} inputMode={hints.inputMode} autoComplete={hints.autoComplete} onChange={event => setStudentForm({ ...studentForm, [name]: event.target.value })} aria-invalid={Boolean(studentErrors[name])} aria-describedby={[hints.help ? `hint-${name}` : null, studentErrors[name] ? `error-${name}` : null].filter(Boolean).join(" ") || undefined} />
+      {hints.help && <small id={`hint-${name}`}>{hints.help}</small>}
+      {studentErrors[name] && <small id={`error-${name}`} className="field-error" role="alert">{studentErrors[name]}</small>}
     </label>
   );
 
@@ -259,11 +251,11 @@ export default function Home() {
           <h1>Completa los datos de tu turno</h1>
           <p className="section-description">Escribe la información tal como te la asignaron. Los campos con asterisco son obligatorios.</p>
           {success ? <div className="success-panel"><CheckCircle2 size={30} /><h2>¡Tu registro quedó guardado!</h2><p>La información se envió correctamente al equipo de administración.</p><button className="primary-button" onClick={() => { setSuccess(false); setPage("home"); }}>Volver al inicio</button><button className="text-button" onClick={() => setSuccess(false)}>Ingresar otro registro</button></div> : <form className="form-grid" onSubmit={submitStudent} noValidate>
-            {field("Nombre completo", "fullName", "text")}
-            {field("Salón que te tocó", "classroom", "text", "Por ejemplo: 3.º B o Salón 12.")}
-            {field("Fecha asignada", "appointmentDate", "date")}
-            {field("Número de teléfono", "phone", "tel", "Incluye el código de país si lo tienes. Se validan formato y cantidad de dígitos; no se comprueba si la línea está activa.")}
-            {field("Hora asignada", "appointmentTime", "time")}
+            {field("Nombre completo", "fullName", "text", { placeholder: "Ej.: Ana María Pérez López", maxLength: 200, autoComplete: "name", help: "Escribe al menos nombre y apellido. Se aceptan tildes, espacios, guiones, apóstrofes y puntos." })}
+            {field("Salón que te tocó", "classroom", "text", { placeholder: "Ej.: 3.º B", maxLength: 100, help: "También puedes escribir: Salón 12 o A-2." })}
+            {field("Fecha asignada", "appointmentDate", "date", { help: "Ejemplo: 28/02/2027. Elige una fecha real en el calendario." })}
+            {field("Número de teléfono", "phone", "tel", { placeholder: "+1 (555) 123-4567", maxLength: 32, inputMode: "tel", autoComplete: "tel", help: "Ej.: +1 (555) 123-4567. Debe tener 7–15 dígitos; se comprueba el formato, no si la línea existe o está activa." })}
+            {field("Hora asignada", "appointmentTime", "time", { help: "Ejemplo: 09:30 (formato de 24 horas; de 00:00 a 23:59)." })}
             {studentErrors.fullName && !studentErrors.phone && <p className="form-alert" role="alert">{studentErrors.fullName}</p>}
             <div className="form-submit"><button type="submit" className="primary-button" disabled={addStudent.isPending}>{addStudent.isPending ? "Guardando…" : "Enviar mi registro"}</button><small>No se podrá enviar si falta algún dato o hay errores.</small></div>
           </form>}

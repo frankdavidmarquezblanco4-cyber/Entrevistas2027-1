@@ -297,10 +297,9 @@ describe("server-owned team role", () => {
     await expect(sdk.authenticateRequest(req)).rejects.toThrow("isolated role write failure");
     expect(mocks.records.get("team-user")).toMatchObject({ role: "admin", teamRole: "admin" });
 
-    // Ordinary login and the independent site role survive the role-only retry window.
-    const { createContext } = await import("./_core/context");
+    // The OAuth SDK's standalone role behavior remains covered here; application
+    // sessions now use the independent Better Auth context.
     vi.advanceTimersByTime(29_999);
-    expect((await createContext({ req, res: {} } as never)).user).toMatchObject({ role: "admin", teamRole: null });
     expect(mocks.post).toHaveBeenCalledTimes(1);
     vi.advanceTimersByTime(1);
     mocks.post.mockRejectedValue({ response: { status: 503 } });
@@ -542,15 +541,16 @@ describe("server-owned team role", () => {
     expect((await pendingB).teamRole).toBeNull();
   });
 
-  it("exposes teamRole cleanly on auth.me without internal columns", async () => {
-    await sdk.syncOAuthUser(info("owner"));
-    const req = await request();
-    const { createContext } = await import("./_core/context");
+  it("exposes the current administrator through the protected admin.me procedure", async () => {
     const { appRouter } = await import("./routers");
-    const ctx = await createContext({ req, res: {} } as never);
-    const me = await appRouter.createCaller(ctx).auth.me();
-    expect(me).toMatchObject({ openId: "team-user", teamRole: "owner", role: "user" });
-    expect(me && "teamRoleRevision" in me).toBe(false);
+    const ctx = {
+      user: { id: "admin-1", name: "Frank Marquez", username: "frank" as const, email: null, role: "admin" as const },
+      req: {} as never,
+      res: {} as never,
+    };
+    const me = await appRouter.createCaller(ctx).admin.me();
+    expect(me).toMatchObject({ name: "Frank Marquez", username: "frank", role: "admin" });
+    expect(me && "password" in me).toBe(false);
   });
 
   it("keeps personal and team account evidence isolated", async () => {

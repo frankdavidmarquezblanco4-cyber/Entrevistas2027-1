@@ -18,6 +18,7 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1164.0",
     "@aws-sdk/s3-request-presigner": "^3.1164.0",
+    "@better-auth/drizzle-adapter": "^1.7.31",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
@@ -50,6 +51,7 @@
     "@trpc/react-query": "^11.25.2",
     "@trpc/server": "^11.25.2",
     "axios": "^1.21.0",
+    "better-auth": "^1.7.31",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -58,6 +60,7 @@
     "dotenv": "^17.2.2",
     "drizzle-orm": "^0.45.4",
     "embla-carousel-react": "^8.6.0",
+    "exceljs": "^4.4.0",
     "express": "^4.22.3",
     "framer-motion": "^12.23.22",
     "input-otp": "^1.4.2",

@@ -247,17 +247,17 @@ export default function Home() {
         {backButton}
         <section className="form-card">
           <div className="section-icon"><GraduationCap size={23} /></div>
-          <span className="eyebrow">REGISTRO DE ESTUDIANTE</span>
-          <h1>Completa los datos de tu turno</h1>
+          <span className="eyebrow">REGISTRO DE ASPIRANTE</span>
+          <h1>Completa tus datos para confirmar tu entrevista</h1>
           <p className="section-description">Escribe la información tal como te la asignaron. Los campos con asterisco son obligatorios.</p>
           {success ? <div className="success-panel"><CheckCircle2 size={30} /><h2>¡Tu registro quedó guardado!</h2><p>La información se envió correctamente al equipo de administración.</p><button className="primary-button" onClick={() => { setSuccess(false); setPage("home"); }}>Volver al inicio</button><button className="text-button" onClick={() => setSuccess(false)}>Ingresar otro registro</button></div> : <form className="form-grid" onSubmit={submitStudent} noValidate>
-            {field("Nombre completo", "fullName", "text", { placeholder: "Ej.: Ana María Pérez López", maxLength: 200, autoComplete: "name", help: "Escribe al menos nombre y apellido. Se aceptan tildes, espacios, guiones, apóstrofes y puntos." })}
-            {field("Salón que te tocó", "classroom", "text", { placeholder: "Ej.: 3.º B", maxLength: 100, help: "También puedes escribir: Salón 12 o A-2." })}
-            {field("Fecha asignada", "appointmentDate", "date", { help: "Ejemplo: 28/02/2027. Elige una fecha real en el calendario." })}
-            {field("Número de teléfono", "phone", "tel", { placeholder: "+1 (555) 123-4567", maxLength: 32, inputMode: "tel", autoComplete: "tel", help: "Ej.: +1 (555) 123-4567. Debe tener 7–15 dígitos; se comprueba el formato, no si la línea existe o está activa." })}
-            {field("Hora asignada", "appointmentTime", "time", { help: "Ejemplo: 09:30 (formato de 24 horas; de 00:00 a 23:59)." })}
+            {field("Nombre Completo", "fullName", "text", { placeholder: "Ej. María López García", maxLength: 200, autoComplete: "name", help: "Escribe al menos nombre y apellido." })}
+            {field("Salón", "classroom", "text", { placeholder: "Ej.: Ciénaga Grande Sur 205", maxLength: 100, help: "Escribe el salón que te asignaron." })}
+            {field("Fecha de Entrevista", "appointmentDate", "date", { placeholder: "dd/mm/aaaa", help: "Formato dd/mm/aaaa. Ej.: 28/02/2027. Elige una fecha real en el calendario." })}
+            {field("Número de Teléfono", "phone", "tel", { placeholder: "Ej. 300 123 4567", maxLength: 32, inputMode: "tel", autoComplete: "tel", help: "Usa entre 7 y 15 dígitos; se valida el formato, no si la línea está activa." })}
+            {field("Hora de Entrevista", "appointmentTime", "time", { placeholder: "Selecciona una hora", help: "Selecciona la hora asignada. Ej.: 09:30 (formato de 24 horas)." })}
             {studentErrors.fullName && !studentErrors.phone && <p className="form-alert" role="alert">{studentErrors.fullName}</p>}
-            <div className="form-submit"><button type="submit" className="primary-button" disabled={addStudent.isPending}>{addStudent.isPending ? "Guardando…" : "Enviar mi registro"}</button><small>No se podrá enviar si falta algún dato o hay errores.</small></div>
+            <div className="form-submit"><button type="submit" className="primary-button" disabled={addStudent.isPending}>{addStudent.isPending ? "Registrando…" : "Registrar Datos"}</button><small>Solo los administradores pueden ver estos datos.</small></div>
           </form>}
         </section>
       </main>}

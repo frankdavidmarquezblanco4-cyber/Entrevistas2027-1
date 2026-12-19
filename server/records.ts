@@ -5,11 +5,9 @@ import { getDb } from "./db";
 export async function createStudent(values: NewStudent) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
-  const result = await db.insert(students).values(values);
-  const header = Array.isArray(result) ? result[0] : result;
-  const id = Number((header as { insertId?: number | bigint } | undefined)?.insertId ?? 0);
-  if (!id) throw new Error("Could not save student record");
-  return { id };
+  const [created] = await db.insert(students).values(values).returning({ id: students.id });
+  if (!created) throw new Error("Could not save student record");
+  return { id: created.id };
 }
 
 export async function listStudents() {
@@ -40,7 +38,8 @@ export async function saveStudentAlarm(input: {
 }) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
-  await db.insert(studentAlarms).values(input).onDuplicateKeyUpdate({
+  await db.insert(studentAlarms).values(input).onConflictDoUpdate({
+    target: studentAlarms.studentId,
     set: {
       alarmAt: input.alarmAt,
       soundKey: input.soundKey,

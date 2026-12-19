@@ -26,7 +26,7 @@ function buildAuth(db: NonNullable<Awaited<ReturnType<typeof getDb>>>) {
     basePath: "/api/auth",
     secret: process.env.BETTER_AUTH_SECRET,
     database: drizzleAdapter(db, {
-      provider: "mysql",
+      provider: "pg",
       schema: {
         user: authUsers,
         session: authSessions,
